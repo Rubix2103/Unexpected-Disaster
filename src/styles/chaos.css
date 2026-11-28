@@ -1,0 +1,104 @@
+/* Deliberately conflicting design system classes */
+
+.chaos-bg-pattern {
+  background-color: #111111;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 0, 168, 0.16) 0%, transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(57, 255, 20, 0.12) 0%, transparent 40%),
+    linear-gradient(135deg, rgba(0, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(138, 43, 226, 0.06) 25%, transparent 25%);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+.chaos-mode-active {
+  filter: hue-rotate(18deg) contrast(1.06);
+}
+
+.win98-box {
+  background: var(--ux-win98);
+  color: #000000;
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
+  border-right: 3px solid #404040;
+  border-bottom: 3px solid #404040;
+  box-shadow: 4px 4px 0px #000000;
+  font-family: var(--font-sans);
+}
+
+.win98-titlebar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.win98-btn {
+  background: var(--ux-win98);
+  color: #000000;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.win98-btn:active {
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.brutal-card {
+  background: #ffffff;
+  color: #111111;
+  border: 4px solid #111111;
+  box-shadow: 8px 8px 0px var(--ux-pink);
+}
+
+.neon-card {
+  background: #14141f;
+  color: var(--ux-white);
+  border: 3px dashed var(--ux-cyan);
+  box-shadow: -6px 6px 0px var(--ux-purple);
+}
+
+.corporate-serif-card {
+  background: #fffbeb;
+  color: #1f2937;
+  border: 2px double #78350f;
+  font-family: var(--font-serif);
+  box-shadow: 6px -6px 0px var(--ux-orange);
+}
+
+.ux-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid #111111;
+}
+
+/* Deliberately uneven utility helpers */
+.ux-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+@media (min-width: 768px) {
+  .ux-container {
+    padding: 24px 32px;
+  }
+}
