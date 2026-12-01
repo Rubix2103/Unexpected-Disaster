@@ -59,6 +59,54 @@ export const InactivityVideoPopup: React.FC = () => {
       events.forEach((evt) => window.removeEventListener(evt, handleActivity));
     };
   }, [startInactivityTimer, clearInactivityTimer]);
+
+  // Attempt autoplay with sound whenever the popup opens
+  useEffect(() => {
+    if (!isOpen) return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    setNeedsSoundPrompt(false);
+    video.currentTime = 0;
+    video.muted = false;
+    video.volume = 1;
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Browser blocked autoplay with sound before user gesture
+        setNeedsSoundPrompt(true);
+      });
+    }
+  }, [isOpen]);
+
+  const handlePlayWithSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = false;
+    video.volume = 1;
+    video
+      .play()
+      .then(() => {
+        setNeedsSoundPrompt(false);
+      })
+      .catch(() => {
+        setNeedsSoundPrompt(true);
+      });
+  };
+
+  const handleClose = () => {
+    const video = videoRef.current;
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+    }
+    isOpenRef.current = false;
+    setIsOpen(false);
+    setNeedsSoundPrompt(false);
+    startInactivityTimer();
+  };
+
   if (!isOpen) return null;
   return null;
 };
