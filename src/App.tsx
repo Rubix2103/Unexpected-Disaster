@@ -9,6 +9,7 @@ import { DemoPanel } from './components/DemoPanel';
 import { CookieDisasterBanner } from './components/CookieDisasterBanner';
 import { ChaoticBreadcrumbs } from './components/ChaoticBreadcrumbs';
 import { FloatingMemeManager } from './components/FloatingMemeManager';
+import { InactivityVideoPopup } from './components/InactivityVideoPopup';
 import { Home } from './pages/Home';
 import { Login } from './pages/Login';
 import { Verification } from './pages/Verification';
@@ -53,6 +54,7 @@ function AppShell() {
       <FloatingMemeManager />
       <CookieDisasterBanner />
       <DemoPanel />
+      <InactivityVideoPopup />
     </div>
   );
 }
