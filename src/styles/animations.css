@@ -1,4 +1,4 @@
-﻿@keyframes ux-shake {
+@keyframes ux-shake {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }
   20% { transform: translate(-3px, 2px) rotate(-0.8deg); }
   40% { transform: translate(3px, -2px) rotate(0.8deg); }
@@ -148,4 +148,19 @@
     opacity: 0;
     transform: translate(calc(var(--tx, 20px) * 1.6), calc(var(--ty, -30px) + 70px)) scale(0.2);
   }
+}
+
+@keyframes grout-wave-shift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-25px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes grout-btn-wobble {
+  0%, 100% { transform: rotate(-1.5deg) scale(1); }
+  50% { transform: rotate(1.5deg) scale(1.03); }
+}
+
+.anim-grout-btn {
+  animation: grout-btn-wobble 1.2s ease-in-out infinite;
 }
