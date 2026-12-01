@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useChaos } from '../hooks/useChaos';
+import { soundEngine } from '../utils/soundEngine';
 import { ChaosButton } from './ChaosButton';
+import { GroutPourOverlay } from './GroutPourOverlay';
 
 interface EvilFormProps {
   onComplete: () => void;
@@ -42,6 +44,15 @@ export const EvilForm: React.FC<EvilFormProps> = ({ onComplete }) => {
   const [pickerYear, setPickerYear] = useState(1899);
   const [pickerMonth, setPickerMonth] = useState(0);
   const [reasonRuleIndex, setReasonRuleIndex] = useState(0);
+  const [isPouringGrout, setIsPouringGrout] = useState(false);
+  const [groutShaking, setGroutShaking] = useState(false);
+  const groutTimersRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    return () => {
+      groutTimersRef.current.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
 
   const data = state.userData;
 
