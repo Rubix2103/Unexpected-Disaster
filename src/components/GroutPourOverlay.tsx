@@ -98,6 +98,28 @@ export const GroutPourOverlay: React.FC<GroutPourOverlayProps> = ({ active }) =>
           </div>
         </div>
       </div>
+
+      {/* Splash Droplets & Cement Particles */}
+      {SPLASH_PARTICLES.map((p) => (
+        <div
+          key={p.id}
+          style={
+            {
+              position: 'absolute',
+              left: p.left,
+              top: p.top,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              borderRadius: '50% 45% 55% 40%',
+              background: 'radial-gradient(circle at 30% 30%, #cbd5e1, #64748b 70%, #334155)',
+              border: '1.5px solid #1e293b',
+              '--tx': p.tx,
+              '--ty': p.ty,
+              animation: `grout-splash-pop 1.6s ease-out ${p.delay} forwards`,
+            } as React.CSSProperties
+          }
+        />
+      ))}
     </div>
   );
 };
