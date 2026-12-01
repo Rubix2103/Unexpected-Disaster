@@ -108,3 +108,44 @@
     opacity: 0;
   }
 }
+
+@keyframes grout-sludge-fill {
+  0%, 32% {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.96;
+  }
+  72% {
+    clip-path: inset(0% 0 0 0);
+    opacity: 0.96;
+  }
+  88% {
+    clip-path: inset(0% 0 0 0);
+    opacity: 0.92;
+  }
+  100% {
+    clip-path: inset(0% 0 0 0);
+    opacity: 0;
+  }
+}
+
+@keyframes grout-splash-pop {
+  0%, 30% {
+    transform: translate(0, 0) scale(0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+    transform: translate(var(--tx, 20px), var(--ty, -30px)) scale(1.2);
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate(calc(var(--tx, 20px) * 1.4), calc(var(--ty, -30px) + 40px)) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--tx, 20px) * 1.6), calc(var(--ty, -30px) + 70px)) scale(0.2);
+  }
+}
