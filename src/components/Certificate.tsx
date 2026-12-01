@@ -52,7 +52,7 @@ export const Certificate: React.FC = () => {
 
   const handlePrintPdf = () => {
     unlockAchievement('ui_survivor');
-    window.print();
+    window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank', 'noopener,noreferrer');
   };
 
   return (
