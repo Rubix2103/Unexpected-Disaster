@@ -119,6 +119,40 @@ export const EvilForm: React.FC<EvilFormProps> = ({ onComplete }) => {
     }
   };
 
+  const handleGroutBharDenge = () => {
+    if (isPouringGrout) return;
+    groutTimersRef.current.forEach((id) => window.clearTimeout(id));
+    groutTimersRef.current = [];
+
+    const activeSection = section;
+    setIsPouringGrout(true);
+    soundEngine.markInteracted();
+
+    const t1 = window.setTimeout(() => {
+      setGroutShaking(true);
+      soundEngine.play('popup');
+    }, 850);
+
+    const t2 = window.setTimeout(() => {
+      fillCurrentStageWithGrout(activeSection);
+    }, 2250);
+
+    const t3 = window.setTimeout(() => {
+      setGroutShaking(false);
+    }, 2400);
+
+    const t4 = window.setTimeout(() => {
+      setIsPouringGrout(false);
+      showToast({
+        title: '🧱 GROUT BHAR DIYA!',
+        message: `Stage ${activeSection} has been structurally reinforced with Grade-A Grout.`,
+        type: 'success',
+      });
+    }, 3250);
+
+    groutTimersRef.current = [t1, t2, t3, t4];
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
