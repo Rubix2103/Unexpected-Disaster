@@ -90,6 +90,35 @@ export const EvilForm: React.FC<EvilFormProps> = ({ onComplete }) => {
     'Your answer is too emotionally convincing. Proceed anyway.',
   ];
 
+  const fillCurrentStageWithGrout = (targetSection: 1 | 2 | 3) => {
+    if (targetSection === 1) {
+      setEmailAbsurdMode(true);
+      setAgeHexMode(true);
+      updateUserData({
+        fullName: 'Grout',
+        email: 'grout.com',
+        age: '2A',
+        favoriteNumber: '42',
+      });
+    } else if (targetSection === 2) {
+      setPickerYear(1999);
+      setPickerMonth(3);
+      updateUserData({
+        dob: '1999-04-20',
+        country: 'The Internet',
+        phoneCode: '+42',
+        phone: '420-GROUT-69',
+      });
+    } else {
+      updateUserData({
+        occupation: 'Certified Grout Applicator',
+        reason:
+          'Grout fills all cracks in society, relationships, and poorly validated HTML forms. I am 100% Grout.',
+        confirmExist: true,
+      });
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
