@@ -70,3 +70,41 @@
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+@keyframes grout-chute-extend {
+  0%, 20% {
+    transform: scaleX(0) rotate(-15deg);
+    opacity: 0;
+  }
+  32% {
+    transform: scaleX(1) rotate(8deg);
+    opacity: 1;
+  }
+  75% {
+    transform: scaleX(1) rotate(8deg);
+    opacity: 1;
+  }
+  85%, 100% {
+    transform: scaleX(0) rotate(-15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes grout-stream-flow {
+  0%, 28% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  74% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  82%, 100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
