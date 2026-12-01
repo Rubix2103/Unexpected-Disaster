@@ -1,4 +1,4 @@
-@keyframes ux-shake {
+﻿@keyframes ux-shake {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }
   20% { transform: translate(-3px, 2px) rotate(-0.8deg); }
   40% { transform: translate(3px, -2px) rotate(0.8deg); }
@@ -48,4 +48,25 @@
 
 .anim-glitch {
   animation: ux-glitch-jitter 4s infinite;
+}
+
+/* Grout / Cement Truck & Pouring Animations */
+@keyframes grout-truck-drive {
+  0% {
+    transform: translateX(-110%) scale(0.95);
+  }
+  25% {
+    transform: translateX(0%) scale(1);
+  }
+  78% {
+    transform: translateX(0%) scale(1);
+  }
+  100% {
+    transform: translateX(120vw) scale(0.95);
+  }
+}
+
+@keyframes grout-drum-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
