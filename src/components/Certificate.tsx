@@ -1,12 +1,12 @@
 import React from 'react';
 import { Download, Printer } from 'lucide-react';
 import { useChaos } from '../hooks/useChaos';
-import { downloadCertificatePng, formatDuration } from '../utils/certificateExporter';
+import { formatDuration } from '../utils/certificateExporter';
 import { getFrustrationLevel } from '../utils/chaosEngine';
 import { ChaosButton } from './ChaosButton';
 
 export const Certificate: React.FC = () => {
-  const { state, unlockAchievement, showToast } = useChaos();
+  const { state, unlockAchievement } = useChaos();
   const level = getFrustrationLevel(state.frustration);
 
   const name =
@@ -25,13 +25,29 @@ export const Certificate: React.FC = () => {
   const elapsed = formatDuration((state.completedAt || snapshot.now) - state.startedAt);
 
   const handleRealDownload = () => {
-    downloadCertificatePng(state);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.drawImage(img, 0, 0);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'real_certificate_salman.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }, 'image/png');
+    };
+    img.src = '/memes/salman_meme.jpg';
     unlockAchievement('ui_survivor');
-    showToast({
-      title: 'Certificate Downloaded!',
-      message: 'Your PNG proof of survival has been saved.',
-      type: 'success',
-    });
   };
 
   const handlePrintPdf = () => {
