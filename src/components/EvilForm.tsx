@@ -194,9 +194,10 @@ export const EvilForm: React.FC<EvilFormProps> = ({ onComplete }) => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="brutal-card"
-      style={{ maxWidth: '720px', margin: '0 auto', padding: '24px' }}
+      className={`brutal-card ${groutShaking ? 'anim-shake' : ''}`}
+      style={{ maxWidth: '720px', margin: '0 auto', padding: '24px', position: 'relative' }}
     >
+      <GroutPourOverlay active={isPouringGrout} />
       {/* Lying Progress Bar */}
       <div
         style={{
@@ -548,6 +549,29 @@ export const EvilForm: React.FC<EvilFormProps> = ({ onComplete }) => {
             </button>
           )}
         </div>
+
+        <button
+          type="button"
+          onClick={handleGroutBharDenge}
+          disabled={isPouringGrout}
+          className={!isPouringGrout ? 'anim-grout-btn' : ''}
+          style={{
+            padding: '10px 16px',
+            border: '4px solid #111',
+            background: isPouringGrout
+              ? '#9ca3af'
+              : 'repeating-linear-gradient(135deg, #facc15, #facc15 10px, #f97316 10px, #f97316 20px)',
+            color: '#111',
+            fontFamily: 'var(--font-mono)',
+            fontWeight: 900,
+            fontSize: '0.92rem',
+            boxShadow: '4px 4px 0px #111',
+            cursor: isPouringGrout ? 'not-allowed' : 'pointer',
+            textShadow: '0 1px 0 #fff',
+          }}
+        >
+          {isPouringGrout ? 'POURING GROUT... 🧱' : 'GROUT BHAR DENGE 🧱'}
+        </button>
 
         <ChaosButton
           type="submit"
