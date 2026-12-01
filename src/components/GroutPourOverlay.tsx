@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 
 interface GroutPourOverlayProps {
   active: boolean;
@@ -94,7 +94,7 @@ export const GroutPourOverlay: React.FC<GroutPourOverlayProps> = ({ active }) =>
               textAlign: 'center',
             }}
           >
-            ðŸ§± POURING GRADE-A GROUT... ðŸ§±
+            🧱 POURING GRADE-A GROUT... 🧱
           </div>
         </div>
       </div>
@@ -120,6 +120,113 @@ export const GroutPourOverlay: React.FC<GroutPourOverlayProps> = ({ active }) =>
           }
         />
       ))}
+
+      {/* Cartoon Cement Mixer Truck Driving Across Top of Form */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '-82px',
+          left: '10%',
+          width: 'min(270px, 78vw)',
+          zIndex: 50,
+          animation: 'grout-truck-drive 3.2s cubic-bezier(0.22, 0.8, 0.36, 1) forwards',
+        }}
+      >
+        {/* Pouring Cement Stream from Chute into Form */}
+        <div
+          style={{
+            position: 'absolute',
+            right: '-14px',
+            top: '56px',
+            width: '24px',
+            height: '130px',
+            transformOrigin: 'top center',
+            animation: 'grout-stream-flow 3.2s ease-in-out forwards',
+            zIndex: 1,
+          }}
+        >
+          <svg viewBox="0 0 28 130" width="28" height="130" style={{ overflow: 'visible' }}>
+            <path
+              d="M8,0 C4,35 18,65 10,130 L22,130 C26,75 16,35 18,0 Z"
+              fill="#7b828a"
+              stroke="#374151"
+              strokeWidth="2"
+            />
+            <circle cx="6" cy="95" r="4" fill="#9ca3af" />
+            <circle cx="24" cy="112" r="5" fill="#6b7280" />
+            <circle cx="14" cy="126" r="6" fill="#9ca3af" />
+          </svg>
+        </div>
+
+        {/* Extending Chute */}
+        <div
+          style={{
+            position: 'absolute',
+            right: '-24px',
+            top: '42px',
+            width: '44px',
+            height: '14px',
+            background: '#f59e0b',
+            border: '2.5px solid #111',
+            borderRadius: '4px',
+            transformOrigin: 'left center',
+            animation: 'grout-chute-extend 3.2s ease-in-out forwards',
+            zIndex: 2,
+          }}
+        />
+
+        {/* Cartoon Cement Truck SVG */}
+        <svg viewBox="0 0 260 110" width="100%" style={{ filter: 'drop-shadow(4px 4px 0px #111)' }}>
+          {/* Chassis */}
+          <rect x="18" y="72" width="215" height="16" rx="4" fill="#1e293b" stroke="#111" strokeWidth="3" />
+
+          {/* Truck Cab (Left/Front) */}
+          <path
+            d="M22,72 L22,36 L58,36 L74,52 L74,72 Z"
+            fill="#facc15"
+            stroke="#111"
+            strokeWidth="3.5"
+          />
+          {/* Windshield */}
+          <path d="M28,42 L54,42 L65,53 L28,53 Z" fill="#38bdf8" stroke="#111" strokeWidth="2.5" />
+          {/* Headlight */}
+          <rect x="16" y="58" width="7" height="9" rx="2" fill="#fef08a" stroke="#111" strokeWidth="2" />
+          {/* Funny Cab Text */}
+          <text
+            x="47"
+            y="67"
+            textAnchor="middle"
+            fontSize="8.5"
+            fontWeight="900"
+            fill="#111"
+            fontFamily="monospace"
+          >
+            GROUT
+          </text>
+
+          {/* Rotating Cement Mixer Drum */}
+          <g style={{ transformOrigin: '148px 46px', animation: 'grout-drum-spin 0.65s linear infinite' }}>
+            <ellipse cx="148" cy="46" rx="58" ry="30" fill="#e2e8f0" stroke="#111" strokeWidth="3.5" />
+            {/* Hazard Stripes on Drum */}
+            <path d="M112,23 L126,20 L114,71 L100,67 Z" fill="#f97316" stroke="#111" strokeWidth="1.5" />
+            <path d="M142,16 L158,16 L146,76 L130,76 Z" fill="#111" />
+            <path d="M174,20 L188,24 L176,68 L162,72 Z" fill="#f97316" stroke="#111" strokeWidth="1.5" />
+          </g>
+
+          {/* Drum Support Frame */}
+          <path d="M90,72 L106,56 M205,72 L192,56" stroke="#111" strokeWidth="4" strokeLinecap="round" />
+
+          {/* Wheels */}
+          {[46, 130, 195].map((cx) => (
+            <g key={cx} style={{ transformOrigin: `${cx}px 90px`, animation: 'grout-drum-spin 0.45s linear infinite' }}>
+              <circle cx={cx} cy="90" r="15" fill="#111" stroke="#000" strokeWidth="2" />
+              <circle cx={cx} cy="90" r="7" fill="#94a3b8" />
+              <line x1={cx - 6} y1="90" x2={cx + 6} y2="90" stroke="#111" strokeWidth="2" />
+              <line x1={cx} y1="84" x2={cx} y2="96" stroke="#111" strokeWidth="2" />
+            </g>
+          ))}
+        </svg>
+      </div>
     </div>
   );
 };
