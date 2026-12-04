@@ -25,28 +25,34 @@ export const FakeLoader: React.FC<FakeLoaderProps> = ({ onComplete }) => {
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const intervalMs = state.demoMode ? 420 : 850;
-    const timer = setInterval(() => {
-      setStepIdx((prev) => {
-        if (prev >= PROGRESS_STEPS.length - 1) {
-          clearInterval(timer);
-          return prev;
-        }
-        const next = prev + 1;
-        if (next === 3 && !state.demoMode) {
-          triggerChaosEvent('processing-tick');
-        }
-        if (next === 4 && !state.demoMode) {
-          setPaused(true);
-          addFrustration(2);
-          setTimeout(() => setPaused(false), 1100);
-        }
-        return next;
-      });
-    }, intervalMs);
+    if (stepIdx >= PROGRESS_STEPS.length - 1) {
+      return;
+    }
 
-    return () => clearInterval(timer);
-  }, [state.demoMode, addFrustration, triggerChaosEvent]);
+    const baseMs = state.demoMode ? 420 : 850;
+    const delayMs = PROGRESS_STEPS[stepIdx] === 99 ? 4500 : baseMs;
+    let pauseTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const timer = setTimeout(() => {
+      const next = stepIdx + 1;
+      if (next === 3 && !state.demoMode) {
+        triggerChaosEvent('processing-tick');
+      }
+      if (next === 4 && !state.demoMode) {
+        setPaused(true);
+        addFrustration(2);
+        pauseTimer = setTimeout(() => setPaused(false), 1100);
+      }
+      setStepIdx(next);
+    }, delayMs);
+
+    return () => {
+      clearTimeout(timer);
+      if (pauseTimer) {
+        clearTimeout(pauseTimer);
+      }
+    };
+  }, [stepIdx, state.demoMode, addFrustration, triggerChaosEvent]);
 
   useEffect(() => {
     if (stepIdx === PROGRESS_STEPS.length - 1) {

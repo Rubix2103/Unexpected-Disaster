@@ -1,6 +1,18 @@
-import type { ChaosState } from '../types/chaos';
+import type { ChaosState, MiniGameId, MiniGameStats } from '../types/chaos';
 
 export const STORAGE_KEY = 'ux_exe_chaos_state_v1';
+
+export function createInitialMiniGameStats(): MiniGameStats {
+  return {
+    discoveredGames: ['catch-the-button'],
+    playedGames: [],
+    completedGames: [],
+    bestReflexMs: null,
+    highestMemoryLevel: 0,
+    buttonCatchAttempts: 0,
+    totalTimeWastedMs: 0,
+  };
+}
 
 export function createInitialUserData() {
   return {
@@ -56,6 +68,7 @@ export function createInitialState(): ChaosState {
     },
     visitedUnnecessaryPages: 0,
     thresholdsNotified: [],
+    miniGameStats: createInitialMiniGameStats(),
   };
 }
 
@@ -65,6 +78,7 @@ export function loadChaosState(): ChaosState {
     if (!raw) return createInitialState();
     const parsed = JSON.parse(raw) as Partial<ChaosState>;
     const base = createInitialState();
+    const parsedMini = parsed.miniGameStats;
     return {
       ...base,
       ...parsed,
@@ -79,6 +93,15 @@ export function loadChaosState(): ChaosState {
       completedStages: Array.isArray(parsed.completedStages) ? parsed.completedStages : [],
       achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
       thresholdsNotified: Array.isArray(parsed.thresholdsNotified) ? parsed.thresholdsNotified : [],
+      miniGameStats: {
+        ...base.miniGameStats,
+        ...(parsedMini || {}),
+        discoveredGames: Array.isArray(parsedMini?.discoveredGames)
+          ? (Array.from(new Set(['catch-the-button', ...parsedMini.discoveredGames])) as MiniGameId[])
+          : base.miniGameStats.discoveredGames,
+        playedGames: Array.isArray(parsedMini?.playedGames) ? parsedMini.playedGames : [],
+        completedGames: Array.isArray(parsedMini?.completedGames) ? parsedMini.completedGames : [],
+      },
     };
   } catch {
     return createInitialState();

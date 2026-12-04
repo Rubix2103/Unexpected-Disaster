@@ -98,6 +98,22 @@ export interface ChaosSettings {
   internetTurnedOff: boolean;
 }
 
+export type MiniGameId =
+  | 'catch-the-button'
+  | 'reflex-test'
+  | 'memory-betrayal'
+  | 'loading-simulator';
+
+export interface MiniGameStats {
+  discoveredGames: MiniGameId[];
+  playedGames: MiniGameId[];
+  completedGames: MiniGameId[];
+  bestReflexMs: number | null;
+  highestMemoryLevel: number;
+  buttonCatchAttempts: number;
+  totalTimeWastedMs: number;
+}
+
 export interface ChaosState {
   frustration: number;
   clicks: number;
@@ -119,6 +135,7 @@ export interface ChaosState {
   settings: ChaosSettings;
   visitedUnnecessaryPages: number;
   thresholdsNotified: number[];
+  miniGameStats: MiniGameStats;
 }
 
 export interface AchievementDef {

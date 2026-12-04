@@ -42,6 +42,53 @@ export const AchievementSystem: React.FC = () => {
       <div
         style={{
           display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
+          gap: '8px',
+          marginBottom: '14px',
+          padding: '10px',
+          background: '#111118',
+          border: '2px dashed var(--ux-cyan)',
+          fontFamily: 'var(--font-mono)',
+          fontSize: '0.74rem',
+        }}
+      >
+        <div>
+          <span style={{ color: '#94a3b8' }}>Games Discovered: </span>
+          <strong style={{ color: 'var(--ux-cyan)' }}>{state.miniGameStats.discoveredGames.length}/4</strong>
+        </div>
+        <div>
+          <span style={{ color: '#94a3b8' }}>Games Played: </span>
+          <strong style={{ color: 'var(--ux-yellow)' }}>{state.miniGameStats.playedGames.length}/4</strong>
+        </div>
+        <div>
+          <span style={{ color: '#94a3b8' }}>Games Completed: </span>
+          <strong style={{ color: 'var(--ux-green)' }}>{state.miniGameStats.completedGames.length}/4</strong>
+        </div>
+        <div>
+          <span style={{ color: '#94a3b8' }}>Best Reflex: </span>
+          <strong style={{ color: 'var(--ux-pink)' }}>
+            {state.miniGameStats.bestReflexMs !== null ? `${state.miniGameStats.bestReflexMs} ms` : '—'}
+          </strong>
+        </div>
+        <div>
+          <span style={{ color: '#94a3b8' }}>Max Memory Lvl: </span>
+          <strong style={{ color: 'var(--ux-cyan)' }}>{state.miniGameStats.highestMemoryLevel}</strong>
+        </div>
+        <div>
+          <span style={{ color: '#94a3b8' }}>Button Attempts: </span>
+          <strong style={{ color: 'var(--ux-yellow)' }}>{state.miniGameStats.buttonCatchAttempts}</strong>
+        </div>
+        <div>
+          <span style={{ color: '#94a3b8' }}>Time Wasted: </span>
+          <strong style={{ color: 'var(--ux-green)' }}>
+            {(state.miniGameStats.totalTimeWastedMs / 1000).toFixed(1)}s
+          </strong>
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
           gap: '10px',
         }}

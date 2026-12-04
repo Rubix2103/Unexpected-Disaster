@@ -8,7 +8,18 @@ import { AchievementSystem } from '../components/AchievementSystem';
 
 export const Home: React.FC = () => {
   const navigate = useNavigate();
-  const { state, setCurrentStage, completeStage, showPopup, showToast, addFrustration, triggerChaosEvent } = useChaos();
+  const {
+    state,
+    setCurrentStage,
+    completeStage,
+    showPopup,
+    showToast,
+    addFrustration,
+    triggerChaosEvent,
+    startTour,
+    openMiniGame,
+  } = useChaos();
+  const [failCardClicks, setFailCardClicks] = useState(0);
 
   const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [taglineIdx, setTaglineIdx] = useState(0);
@@ -251,6 +262,45 @@ export const Home: React.FC = () => {
             * By hovering near this button you agree to 0 terms and mild psychological
             inconvenience.
           </p>
+
+          <div
+            style={{
+              marginTop: '18px',
+              paddingTop: '14px',
+              borderTop: '2px dashed #cbd5e1',
+            }}
+          >
+            <button
+              type="button"
+              onClick={startTour}
+              style={{
+                width: '100%',
+                padding: '12px 16px',
+                background: '#111118',
+                color: 'var(--ux-yellow)',
+                border: '3px solid var(--ux-cyan)',
+                boxShadow: '5px 5px 0px var(--ux-purple)',
+                fontFamily: 'var(--font-display)',
+                fontSize: '0.98rem',
+                fontWeight: 900,
+                textAlign: 'left',
+                cursor: 'pointer',
+              }}
+            >
+              <div>🚌 START THE DISASTER TOUR</div>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.72rem',
+                  fontWeight: 400,
+                  color: '#cbd5e1',
+                  marginTop: '3px',
+                }}
+              >
+                Experience 47 unnecessary decisions in approximately 2 minutes.
+              </div>
+            </button>
+          </div>
         </div>
 
         {/* Right Column: Complicated Explanation + Floating Help */}
@@ -330,9 +380,20 @@ export const Home: React.FC = () => {
           <div
             key={st.label}
             className="neon-card"
+            onClick={() => {
+              if (st.label === 'Successful Failures') {
+                const next = failCardClicks + 1;
+                setFailCardClicks(next);
+                if (next >= 5) {
+                  setFailCardClicks(0);
+                  openMiniGame('reflex-test', 'secret');
+                }
+              }
+            }}
             style={{
               padding: '14px',
               borderColor: st.color,
+              cursor: st.label === 'Successful Failures' ? 'pointer' : 'default',
             }}
           >
             <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: '#cbd5e1' }}>

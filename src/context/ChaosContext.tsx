@@ -3,6 +3,7 @@ import type {
   ChaosSettings,
   ChaosState,
   FloatingMemeItem,
+  MiniGameId,
   PopupData,
   SoundEventId,
   StageId,
@@ -66,6 +67,34 @@ export interface ChaosContextValue {
   markCertificateGenerated: () => void;
   resetExperience: () => void;
   incrementUnnecessaryVisits: () => void;
+  // Guided Disaster Tour
+  tourOpen: boolean;
+  tourStage: number;
+  tourPaused: boolean;
+  tourSkippedStages: number[];
+  startTour: () => void;
+  exitTour: () => void;
+  pauseTour: () => void;
+  resumeTour: () => void;
+  goToTourStage: (index: number, markSkipped?: boolean) => void;
+  restartTour: () => void;
+  completeTour: () => void;
+  // Hidden Mini-Games
+  activeMiniGame: MiniGameId | null;
+  openMiniGame: (id: MiniGameId, source?: 'secret' | 'panel' | 'footer') => void;
+  closeMiniGame: () => void;
+  discoverMiniGame: (id: MiniGameId, source?: 'secret' | 'panel' | 'footer') => void;
+  recordMiniGamePlay: (id: MiniGameId) => void;
+  recordMiniGameComplete: (
+    id: MiniGameId,
+    metrics?: {
+      reflexMs?: number;
+      memoryLevel?: number;
+      buttonAttempts?: number;
+      timeWastedMs?: number;
+    }
+  ) => void;
+  addButtonCatchAttempt: () => void;
 }
 
 export const ChaosContext = createContext<ChaosContextValue | null>(null);
@@ -90,6 +119,11 @@ export const ChaosProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [floatingMemes, setFloatingMemes] = useState<FloatingMemeItem[]>([]);
   const [screenShake, setScreenShake] = useState(false);
   const [demoPanelOpen, setDemoPanelOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
+  const [tourStage, setTourStage] = useState(0);
+  const [tourPaused, setTourPaused] = useState(false);
+  const [tourSkippedStages, setTourSkippedStages] = useState<number[]>([]);
+  const [activeMiniGame, setActiveMiniGame] = useState<MiniGameId | null>(null);
 
   const lastPopupTimeRef = useRef<number>(0);
   const lastMemeTimeRef = useRef<number>(0);
@@ -672,7 +706,171 @@ export const ChaosProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
   }, [unlockAchievement]);
 
-  // Global keyboard easter eggs: Konami code, "sudo frustration", Ctrl+Shift+D
+  // --- Guided Disaster Tour Controls ---
+  const startTour = useCallback(() => {
+    setTourStage(0);
+    setTourPaused(false);
+    setTourSkippedStages([]);
+    setTourOpen(true);
+    playSound('popup-appear', true);
+  }, [playSound]);
+
+  const exitTour = useCallback(() => {
+    setTourOpen(false);
+    setTourPaused(false);
+  }, []);
+
+  const pauseTour = useCallback(() => setTourPaused(true), []);
+  const resumeTour = useCallback(() => setTourPaused(false), []);
+
+  const goToTourStage = useCallback(
+    (index: number, markSkipped = false) => {
+      const clamped = Math.max(0, Math.min(6, index));
+      if (markSkipped) {
+        setTourSkippedStages((prev) => (prev.includes(tourStage) ? prev : [...prev, tourStage]));
+      }
+      setTourStage(clamped);
+      setTourPaused(false);
+    },
+    [tourStage]
+  );
+
+  const restartTour = useCallback(() => {
+    setTourStage(0);
+    setTourPaused(false);
+    setTourSkippedStages([]);
+    setTourOpen(true);
+    playSound('popup-appear', true);
+  }, [playSound]);
+
+  const completeTour = useCallback(() => {
+    unlockAchievement('tour_survivor');
+    if (tourSkippedStages.length === 0) {
+      unlockAchievement('certified_spectator');
+    }
+    playSound('achievement-unlocked', true);
+  }, [tourSkippedStages.length, unlockAchievement, playSound]);
+
+  // --- Hidden Mini-Games Controls ---
+  const discoverMiniGame = useCallback(
+    (id: MiniGameId, source: 'secret' | 'panel' | 'footer' = 'secret') => {
+      setState((prev) => {
+        const already = prev.miniGameStats.discoveredGames.includes(id);
+        if (already) return prev;
+        return {
+          ...prev,
+          miniGameStats: {
+            ...prev.miniGameStats,
+            discoveredGames: [...prev.miniGameStats.discoveredGames, id],
+          },
+        };
+      });
+      if (source === 'secret') {
+        unlockAchievement('secret_agent');
+      }
+    },
+    [unlockAchievement]
+  );
+
+  const openMiniGame = useCallback(
+    (id: MiniGameId, source: 'secret' | 'panel' | 'footer' = 'footer') => {
+      discoverMiniGame(id, source);
+      setActiveMiniGame(id);
+      playSound('popup-appear', true);
+    },
+    [discoverMiniGame, playSound]
+  );
+
+  const closeMiniGame = useCallback(() => {
+    setActiveMiniGame(null);
+  }, []);
+
+  const recordMiniGamePlay = useCallback(
+    (id: MiniGameId) => {
+      setState((prev) => {
+        const played = prev.miniGameStats.playedGames.includes(id)
+          ? prev.miniGameStats.playedGames
+          : [...prev.miniGameStats.playedGames, id];
+        const discovered = prev.miniGameStats.discoveredGames.includes(id)
+          ? prev.miniGameStats.discoveredGames
+          : [...prev.miniGameStats.discoveredGames, id];
+        if (played.length >= 4 && !prev.achievements.includes('unnecessary_entertainer')) {
+          setTimeout(() => unlockAchievement('unnecessary_entertainer'), 100);
+        }
+        return {
+          ...prev,
+          miniGameStats: {
+            ...prev.miniGameStats,
+            discoveredGames: discovered,
+            playedGames: played,
+          },
+        };
+      });
+    },
+    [unlockAchievement]
+  );
+
+  const addButtonCatchAttempt = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      miniGameStats: {
+        ...prev.miniGameStats,
+        buttonCatchAttempts: prev.miniGameStats.buttonCatchAttempts + 1,
+      },
+    }));
+  }, []);
+
+  const recordMiniGameComplete = useCallback(
+    (
+      id: MiniGameId,
+      metrics?: {
+        reflexMs?: number;
+        memoryLevel?: number;
+        buttonAttempts?: number;
+        timeWastedMs?: number;
+      }
+    ) => {
+      setState((prev) => {
+        const s = prev.miniGameStats;
+        const completed = s.completedGames.includes(id)
+          ? s.completedGames
+          : [...s.completedGames, id];
+        const played = s.playedGames.includes(id) ? s.playedGames : [...s.playedGames, id];
+        const bestReflexMs =
+          typeof metrics?.reflexMs === 'number'
+            ? s.bestReflexMs === null
+              ? metrics.reflexMs
+              : Math.min(s.bestReflexMs, metrics.reflexMs)
+            : s.bestReflexMs;
+        const highestMemoryLevel =
+          typeof metrics?.memoryLevel === 'number'
+            ? Math.max(s.highestMemoryLevel, metrics.memoryLevel)
+            : s.highestMemoryLevel;
+        const totalTimeWastedMs = s.totalTimeWastedMs + (metrics?.timeWastedMs || 0);
+        const nextFrustration = Math.max(0, prev.frustration - 1);
+
+        if (played.length >= 4 && !prev.achievements.includes('unnecessary_entertainer')) {
+          setTimeout(() => unlockAchievement('unnecessary_entertainer'), 150);
+        }
+
+        return {
+          ...prev,
+          frustration: nextFrustration,
+          miniGameStats: {
+            ...s,
+            playedGames: played,
+            completedGames: completed,
+            bestReflexMs,
+            highestMemoryLevel,
+            totalTimeWastedMs,
+          },
+        };
+      });
+    },
+    [unlockAchievement]
+  );
+
+  // Global keyboard easter eggs & shortcuts: Konami code, "sudo frustration", Ctrl+Shift+D, Ctrl+Shift+J, Escape
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'd') {
@@ -681,38 +879,76 @@ export const ChaosProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return;
       }
 
-      const expected = KONAMI_SEQUENCE[konamiIndexRef.current];
-      if (e.key === expected || e.key.toLowerCase() === expected) {
-        konamiIndexRef.current += 1;
-        if (konamiIndexRef.current === KONAMI_SEQUENCE.length) {
-          konamiIndexRef.current = 0;
-          unlockAchievement('konami_master');
-          triggerChaosEvent('legendary', true);
-          setState((prev) => ({ ...prev, secretChaosMode: !prev.secretChaosMode }));
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'j') {
+        e.preventDefault();
+        startTour();
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        if (activeMiniGame) {
+          setActiveMiniGame(null);
+          return;
         }
-      } else {
-        konamiIndexRef.current = 0;
+        if (tourOpen) {
+          setTourOpen(false);
+          setTourPaused(false);
+          return;
+        }
       }
 
       const tag = (e.target as HTMLElement)?.tagName;
-      if (tag !== 'INPUT' && tag !== 'TEXTAREA' && e.key.length === 1) {
-        typedBufferRef.current = (typedBufferRef.current + e.key).slice(-20);
-        if (typedBufferRef.current.toLowerCase().endsWith('sudo frustration')) {
-          typedBufferRef.current = '';
-          memeAudioManager.playSound('vine-boom');
-          showToast({
-            title: 'root@ux.exe',
-            message: 'Permission denied. You are not sufficiently frustrated.',
-            type: 'error',
-          });
-          addFrustration(5);
+      const isInputFocused = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+      if (!isInputFocused) {
+        const expected = KONAMI_SEQUENCE[konamiIndexRef.current];
+        if (e.key === expected || e.key.toLowerCase() === expected) {
+          konamiIndexRef.current += 1;
+          if (konamiIndexRef.current === KONAMI_SEQUENCE.length) {
+            konamiIndexRef.current = 0;
+            unlockAchievement('konami_master');
+            unlockAchievement('konami_survivor');
+            discoverMiniGame('memory-betrayal', 'secret');
+            triggerChaosEvent('legendary', true);
+            showToast({
+              title: '🕹️ SECRET SEQUENCE',
+              message: 'YOU HAVE DISCOVERED SOMETHING THAT SHOULD NOT EXIST.',
+              type: 'achievement',
+            });
+            setState((prev) => ({ ...prev, secretChaosMode: !prev.secretChaosMode, konamiUnlocked: true }));
+          }
+        } else {
+          konamiIndexRef.current = 0;
+        }
+
+        if (e.key.length === 1) {
+          typedBufferRef.current = (typedBufferRef.current + e.key).slice(-20);
+          if (typedBufferRef.current.toLowerCase().endsWith('sudo frustration')) {
+            typedBufferRef.current = '';
+            memeAudioManager.playSound('vine-boom');
+            showToast({
+              title: 'root@ux.exe',
+              message: 'Permission denied. You are not sufficiently frustrated.',
+              type: 'error',
+            });
+            addFrustration(5);
+          }
         }
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [addFrustration, showToast, unlockAchievement, triggerChaosEvent]);
+  }, [
+    addFrustration,
+    showToast,
+    unlockAchievement,
+    triggerChaosEvent,
+    startTour,
+    activeMiniGame,
+    tourOpen,
+    discoverMiniGame,
+  ]);
 
   // Existential notifications timer
   useEffect(() => {
@@ -771,6 +1007,24 @@ export const ChaosProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         markCertificateGenerated,
         resetExperience,
         incrementUnnecessaryVisits,
+        tourOpen,
+        tourStage,
+        tourPaused,
+        tourSkippedStages,
+        startTour,
+        exitTour,
+        pauseTour,
+        resumeTour,
+        goToTourStage,
+        restartTour,
+        completeTour,
+        activeMiniGame,
+        openMiniGame,
+        closeMiniGame,
+        discoverMiniGame,
+        recordMiniGamePlay,
+        recordMiniGameComplete,
+        addButtonCatchAttempt,
       }}
     >
       {children}

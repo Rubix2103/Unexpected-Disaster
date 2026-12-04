@@ -4,6 +4,7 @@ import { X, Zap, RotateCcw, Award, ShieldAlert } from 'lucide-react';
 import { useChaos } from '../hooks/useChaos';
 import { ACHIEVEMENTS } from '../utils/achievements';
 import { pickRandom } from '../utils/chaosEngine';
+import { MINI_GAME_REGISTRY } from './minigames/miniGameRegistry';
 
 export const DemoPanel: React.FC = () => {
   const navigate = useNavigate();
@@ -20,6 +21,8 @@ export const DemoPanel: React.FC = () => {
     markCertificateGenerated,
     triggerChaosEvent,
     playSound,
+    startTour,
+    openMiniGame,
   } = useChaos();
 
   if (!demoPanelOpen) return null;
@@ -73,6 +76,25 @@ export const DemoPanel: React.FC = () => {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <button
+          type="button"
+          onClick={() => {
+            setDemoPanelOpen(false);
+            startTour();
+          }}
+          style={{
+            background: 'var(--ux-yellow)',
+            color: '#111',
+            border: '2px solid #111',
+            padding: '7px 10px',
+            fontWeight: 900,
+            fontSize: '0.76rem',
+            textAlign: 'center',
+          }}
+        >
+          🚌 START THE DISASTER TOUR
+        </button>
+
         <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span>Demo Mode (Low Randomness)</span>
           <input
@@ -292,12 +314,49 @@ export const DemoPanel: React.FC = () => {
             marginTop: '4px',
             padding: '8px',
             background: '#181826',
+            border: '1px dashed var(--ux-pink)',
+            fontSize: '0.7rem',
+            lineHeight: 1.45,
+          }}
+        >
+          <strong style={{ color: 'var(--ux-pink)' }}>UNNECESSARY ENTERTAINMENT:</strong>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '5px' }}>
+            {MINI_GAME_REGISTRY.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => {
+                  setDemoPanelOpen(false);
+                  openMiniGame(g.id, 'panel');
+                }}
+                style={{
+                  background: '#222',
+                  color: '#fff',
+                  border: '1px solid #666',
+                  padding: '3px 6px',
+                  fontSize: '0.68rem',
+                }}
+              >
+                {g.icon} {g.title}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div
+          style={{
+            marginTop: '4px',
+            padding: '8px',
+            background: '#181826',
             border: '1px dashed #64748b',
             fontSize: '0.7rem',
             lineHeight: 1.45,
           }}
         >
-          <strong style={{ color: 'var(--ux-cyan)' }}>Easter Eggs for Judges:</strong>
+          <strong style={{ color: 'var(--ux-cyan)' }}>Shortcuts &amp; Easter Eggs:</strong>
+          <div>• <code>Ctrl+Shift+D</code>: Toggle Demo Panel</div>
+          <div>• <code>Ctrl+Shift+J</code>: Start Disaster Tour</div>
+          <div>• <code>Escape</code>: Close Tour / Mini-Game</div>
           <div>• Konami Code (↑↑↓↓←→←→BA)</div>
           <div>• Type <code>sudo frustration</code></div>
           <div>• Click UX.exe logo 5 times</div>

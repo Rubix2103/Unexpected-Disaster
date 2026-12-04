@@ -88,6 +88,62 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     description: 'Clicked 30+ times in one session. Our sound engine is exhausted.',
     icon: '🖱️',
   },
+  {
+    id: 'button_hunter',
+    title: 'Button Hunter',
+    description: 'Successfully caught a button that clearly wanted nothing to do with you.',
+    icon: '🎯',
+  },
+  {
+    id: 'reflexively_confused',
+    title: 'Reflexively Confused',
+    description: "Attempted to react to an interface that couldn't make up its mind.",
+    icon: '⚡',
+  },
+  {
+    id: 'memory_not_found',
+    title: 'Memory Not Found',
+    description: 'Remembered a sequence despite an interface actively questioning your ability.',
+    icon: '🧠',
+  },
+  {
+    id: 'professional_time_waster',
+    title: 'Professional Time Waster',
+    description: 'Voluntarily waited for something that had no intention of finishing.',
+    icon: '⏳',
+  },
+  {
+    id: 'secret_agent',
+    title: 'Secret Agent',
+    description: 'Discovered a hidden mini-game in the Department of Unnecessary Entertainment.',
+    icon: '🕶️',
+    secret: true,
+  },
+  {
+    id: 'unnecessary_entertainer',
+    title: 'Unnecessary Entertainer',
+    description: 'Played all four mini-games in the Department of Unnecessary Entertainment.',
+    icon: '🎪',
+  },
+  {
+    id: 'konami_survivor',
+    title: 'Konami Survivor',
+    description: 'Discovered the secret keyboard sequence that should not exist.',
+    icon: '🕹️',
+    secret: true,
+  },
+  {
+    id: 'tour_survivor',
+    title: 'Tour Survivor',
+    description: 'Completed the Official UX.exe Disaster Tour.',
+    icon: '🚌',
+  },
+  {
+    id: 'certified_spectator',
+    title: 'Certified Spectator',
+    description: 'Completed the Guided Disaster Tour without skipping a single stage.',
+    icon: '👀',
+  },
 ];
 
 export function getAchievementById(id: string): AchievementDef | undefined {

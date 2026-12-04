@@ -10,6 +10,8 @@ import { CookieDisasterBanner } from './components/CookieDisasterBanner';
 import { ChaoticBreadcrumbs } from './components/ChaoticBreadcrumbs';
 import { FloatingMemeManager } from './components/FloatingMemeManager';
 import { InactivityVideoPopup } from './components/InactivityVideoPopup';
+import { DisasterTour } from './components/DisasterTour';
+import { MiniGameManager } from './components/minigames/MiniGameManager';
 import { Home } from './pages/Home';
 import { Login } from './pages/Login';
 import { Verification } from './pages/Verification';
@@ -55,6 +57,8 @@ function AppShell() {
       <CookieDisasterBanner />
       <DemoPanel />
       <InactivityVideoPopup />
+      <DisasterTour />
+      <MiniGameManager />
     </div>
   );
 }
