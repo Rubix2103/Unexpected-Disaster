@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, X } from 'lucide-react';
 
-const INACTIVITY_TIMEOUT_MS = 7000;
+const INACTIVITY_TIMEOUT_MS = 10000;
 
 export const InactivityVideoPopup: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,7 +32,7 @@ export const InactivityVideoPopup: React.FC = () => {
     }, INACTIVITY_TIMEOUT_MS);
   }, [clearInactivityTimer]);
 
-  // Listen for all user interactions to reset the 7-second inactivity timer
+  // Listen for all user interactions to reset the 10-second inactivity timer
   useEffect(() => {
     const handleActivity = () => {
       if (!isOpenRef.current) {
